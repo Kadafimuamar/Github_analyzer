@@ -1,5 +1,21 @@
 # Decisions
 
+## D-015 — React Bits components, vendored as source
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **Context:** The owner asked to use [React Bits](https://reactbits.dev) components wherever they fit. React Bits ships components as source through a shadcn registry (`/r/<Name>-<JS|TS>-<CSS|TW>.json`), not as an npm package.
+- **Decision:** Copy the TS + CSS variants into `src/components/reactbits/` unchanged, and wire them in through our tokens: Aurora (landing hero, sign-in), Rotating Text, Shiny Text, Logo Loop, Tilted Card, Spotlight Card, Star Border and Count Up. WebGL (Aurora) is lazy-loaded. Switch from `framer-motion` to `motion`, which React Bits needs, so only one copy ships.
+- **Alternatives considered:** Tailwind variants (the app uses plain CSS); rewriting the components to pass our strict lint rules (harder to update from upstream); purely decorative ones such as cursor effects (distracting in a data tool).
+- **Consequences:** Main bundle +~25 KB gzip; the motion chunk shrank (one copy instead of two). Lint exceptions are scoped to the vendored folder. React Bits' licence (MIT + Commons Clause) allows use in this free, open-source app but not reselling the components themselves.
+
+## D-014 — Design v3 from the owner's mock-up
+- **Date:** 2026-12-16
+- **Status:** Accepted (supersedes the look of [D-012](#d-012--design-v2-zinc--emerald-sidebar-shell-geist-lucide); its structure stays)
+- **Context:** The owner wasn't satisfied with design v2 or with three alternative directions drawn on a canvas, and supplied a mock-up of all eight screens made with an image model.
+- **Decision:** Follow the mock-up: indigo-navy surfaces with violet glow, violet brand, cyan second colour, Inter + a Satoshi-like display face (Plus Jakarta Sans), a full-width top bar over an icon rail, a two-column landing hero with a black GitHub button, achievement hexagons, brand-palette charts.
+- **Alternatives considered:** Satoshi itself (not on npm; would mean vendoring font files from Fontshare); GitHub's logo as the brand mark, as drawn in the mock-up (implies an official GitHub product).
+- **Consequences:** Restyle through tokens plus targeted component changes; page structure, data and tests unchanged. Language charts no longer use GitHub's per-language colours.
+
 ## D-013 — Compulsory GitHub sign-in with Better Auth, no database
 - **Date:** 2026-12-15
 - **Status:** Accepted (replaces the optional personal token from T-006)
